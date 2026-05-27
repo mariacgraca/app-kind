@@ -1,0 +1,1234 @@
+/* ============================================
+   KIND — Mood Tracker
+   Tema escuro olive com acentos lime
+   Mobile-first, adaptável a todos os ecrãs
+   ============================================ */
+
+:root {
+  /* Cores principais */
+  --bg-device: #1c1f12;
+  --bg-card: #2a2e1c;
+  --bg-card-2: #353a23;
+  --bg-pill: #3a4028;
+  --bg-pill-soft: #424830;
+
+  --accent: #d8e35a;
+  --accent-soft: #e3ec73;
+  --accent-dark: #1c1f12;
+
+  --text: #d6dab2;
+  --text-soft: #a8ad85;
+  --text-dim: #6f7350;
+  --text-on-accent: #1c1f12;
+
+  /* Cores de humor */
+  --mood-happy: #e89a3c;
+  --mood-excited: #d04a36;
+  --mood-anxiety: #6e5cb0;
+  --mood-tired: #4e9a96;
+
+  --live-red: #d04a36;
+
+  /* Espaçamento e raios */
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --radius-flip: 10px;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+                 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+/* ============================================
+   DEVICE FRAME (o "ecrã" mobile)
+   ============================================ */
+.device {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-device);
+  padding: 18px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Em ecrãs maiores, mostra como um device com cantos arredondados */
+@media (min-width: 500px) {
+  body {
+    padding: 32px 16px;
+    background: #000;
+  }
+  .device {
+    min-height: 0;
+    height: min(900px, calc(100vh - 64px));
+    border-radius: 38px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.04);
+    padding: 22px 22px 30px;
+  }
+}
+
+/* ============================================
+   STATUS BAR
+   ============================================ */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 0;
+}
+
+.status-time {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.status-menu {
+  background: transparent;
+  border: 0;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.status-menu span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text);
+  display: block;
+}
+
+/* ============================================
+   GREETING
+   ============================================ */
+.greeting {
+  padding: 4px 4px 0;
+}
+
+.greeting-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-soft);
+  text-transform: uppercase;
+}
+
+.greeting-name {
+  margin: 2px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+/* ============================================
+   CARDS (base)
+   ============================================ */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ============================================
+   MOOD CARD (yellow / lime)
+   ============================================ */
+.mood-card {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  padding: 18px 20px;
+}
+
+.mood-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-on-accent);
+  text-transform: uppercase;
+}
+
+.mood-value {
+  margin: 4px 0 6px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--text-on-accent);
+}
+
+.mood-since {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-on-accent);
+  opacity: 0.85;
+}
+
+.mood-dot {
+  display: inline-block;
+  margin: 0 4px;
+  opacity: 0.5;
+}
+
+/* ============================================
+   TAG ROW
+   ============================================ */
+.tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  overflow: visible;
+}
+
+.tag-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: visible;
+  flex: 1;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Espaço para hover/scale sem cortar a 1.ª ou última tag */
+  padding: 10px 8px;
+  margin: -10px -8px;
+}
+
+.tag-scroll::-webkit-scrollbar { display: none; }
+
+.tag-scroll .tag {
+  flex-shrink: 0;
+}
+
+/* Scale mais suave dentro do scroll — evita cortar bordas arredondadas */
+.tag-scroll .tag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 14px rgba(216, 227, 90, 0.20);
+}
+
+.tag-scroll .tag:active {
+  transform: scale(1.02);
+}
+
+.tag {
+  background: transparent;
+  border: 1px solid var(--bg-pill-soft);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  transform-origin: center;
+  transition: background-color 0.18s ease,
+              color 0.18s ease,
+              border-color 0.18s ease,
+              font-weight 0.18s ease,
+              transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.22s ease;
+}
+
+.tag:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+  font-weight: 700;
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(216, 227, 90, 0.22);
+}
+
+.tag:active {
+  transform: scale(1.02);
+}
+
+.tag-sm {
+  font-size: 11px;
+  padding: 5px 11px;
+}
+
+.tag-arrow {
+  background: transparent;
+  border: 0;
+  color: var(--text-soft);
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.15s ease;
+}
+
+.tag-arrow:hover {
+  color: var(--text);
+}
+
+.tag-arrow:active {
+  transform: scale(0.9);
+}
+
+.tag-arrow.is-flipped {
+  transform: rotate(180deg);
+}
+
+.tag-arrow.is-flipped:active {
+  transform: rotate(180deg) scale(0.9);
+}
+
+/* ============================================
+   TIMER CARD (live)
+   ============================================ */
+.timer-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.timer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--live-red);
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background: rgba(208, 74, 54, 0.12);
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live-red);
+  animation: live-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* ============================================
+   FLIP DIGITS
+   ============================================ */
+.flip-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.flip {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  width: 36px;
+  height: 46px;
+  border-radius: var(--radius-flip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -1px;
+  position: relative;
+  line-height: 1;
+}
+
+.flip::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.12);
+  transform: translateY(-0.5px);
+  pointer-events: none;
+}
+
+.flip-colon {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+  padding: 0 2px;
+  line-height: 1;
+  align-self: center;
+  margin-bottom: 4px;
+}
+
+.unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  align-self: flex-end;
+  padding: 0 2px 6px;
+  text-transform: lowercase;
+}
+
+.total-flip {
+  justify-content: center;
+  gap: 3px;
+  margin-top: 14px;
+  flex-wrap: nowrap;
+}
+
+.total-flip .flip {
+  width: 38px;
+  height: 48px;
+  font-size: 28px;
+  transition: width 0.25s ease, height 0.25s ease, font-size 0.25s ease;
+}
+
+/* MONTH: 7 dígitos */
+.total-flip.is-compact .flip {
+  width: 32px;
+  height: 44px;
+  font-size: 24px;
+}
+
+/* YEAR: 8+ dígitos */
+.total-flip.is-extra-compact .flip {
+  width: 28px;
+  height: 40px;
+  font-size: 21px;
+}
+
+.total-flip.is-extra-compact .unit {
+  font-size: 11px;
+  padding: 0 1px 4px;
+}
+
+/* ============================================
+   PERIOD CARD
+   ============================================ */
+.period-card {
+  padding: 14px 16px 16px;
+}
+
+.period-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.period-tab {
+  background: transparent;
+  border: 1px solid var(--bg-pill-soft);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-family: inherit;
+  text-transform: uppercase;
+  transition: all 0.15s ease;
+}
+
+.period-tab.is-active {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+}
+
+/* ============================================
+   CHART CARD
+   ============================================ */
+.chart-card {
+  padding: 16px 16px 14px;
+}
+
+.mood-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.mood-pill {
+  background: transparent;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.mood-pill.mood-happy    { color: var(--mood-happy);   border-color: rgba(232, 154, 60, 0.45); }
+.mood-pill.mood-excited  { color: var(--mood-excited); border-color: rgba(208, 74, 54, 0.45); }
+.mood-pill.mood-anxiety  { color: var(--mood-anxiety); border-color: rgba(110, 92, 176, 0.5); }
+.mood-pill.mood-tired    { color: var(--mood-tired);   border-color: rgba(78, 154, 150, 0.5); }
+
+.mood-pill.is-active {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ----- chart area ----- */
+.chart {
+  position: relative;
+  height: 150px;
+  margin: 4px 0 10px;
+  padding-left: 32px;
+  padding-bottom: 6px;
+}
+
+.chart-axis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 6px;
+  width: 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.axis-label {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.axis-line {
+  position: absolute;
+  left: 28px;
+  right: -100vw;
+  top: 6px;
+  height: 1px;
+  background: rgba(214, 218, 178, 0.08);
+  border-top: 1px dashed rgba(214, 218, 178, 0.12);
+  background: transparent;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 18px;
+  height: 100%;
+  padding: 0 6px;
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+  position: relative;
+  max-width: 50px;
+}
+
+.bar-value {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.bar {
+  width: 100%;
+  height: var(--h);
+  min-height: 4px;
+  border-radius: 6px 6px 4px 4px;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-happy   { background: var(--mood-happy); }
+.bar-excited { background: var(--mood-excited); }
+.bar-anxiety { background: var(--mood-anxiety); border-radius: 4px; }
+.bar-tired   { background: var(--mood-tired); }
+
+.chart-baseline {
+  height: 1px;
+  background: rgba(214, 218, 178, 0.18);
+  margin-left: 32px;
+  margin-top: -1px;
+}
+
+/* ----- day selector ----- */
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.day-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex: 1;
+  scrollbar-width: none;
+}
+
+.day-scroll::-webkit-scrollbar { display: none; }
+
+.day {
+  background: transparent;
+  border: 1px solid var(--bg-pill-soft);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  min-width: 50px;
+}
+
+.day.is-active {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+}
+
+/* ============================================
+   HOME INDICATOR
+   ============================================ */
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 4px;
+  background: rgba(214, 218, 178, 0.25);
+  border-radius: var(--radius-pill);
+}
+
+/* ============================================
+   SCREENS (navegação entre Home e Activity Detail)
+   ============================================ */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: screen-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: 1;
+  min-height: 0;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+#backToHome {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+#backToHome:hover {
+  opacity: 0.6;
+}
+
+/* ---------- Botão "back home" — Patricia à esquerda, botão à direita ---------- */
+.greeting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.greeting-row .greeting-name {
+  margin: 0;
+}
+
+.greeting-row .back-home-btn {
+  margin-left: auto;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--bg-pill-soft);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.4px;
+  padding: 7px 13px 7px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.back-home-btn svg {
+  transition: transform 0.18s ease;
+}
+
+.back-home-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(216, 227, 90, 0.05);
+}
+
+.back-home-btn:hover svg {
+  transform: translateX(-2px);
+}
+
+.back-home-btn:active {
+  transform: scale(0.96);
+}
+
+/* ============================================
+   CHART CARD DETAIL (line chart)
+   ============================================ */
+.chart-card-detail {
+  padding: 16px 14px 12px;
+}
+
+.chart-card-detail .mood-tags {
+  margin-bottom: 10px;
+}
+
+/* ============================================
+   CHART AREA + TIME-INFO WIDGET
+   O widget flutua em PRIMEIRO PLANO sobre o gráfico
+   (position: absolute, z-index alto, fundo sólido).
+   Quando oculto, não interfere com o gráfico.
+   ============================================ */
+.chart-area {
+  position: relative;
+}
+
+.time-info {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  z-index: 20;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+
+  padding: 10px 12px;
+  /* Fundo SÓLIDO — o gráfico não se vê por baixo */
+  background: #2d321d;
+  border: 1px solid rgba(216, 227, 90, 0.35);
+  border-radius: 12px;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.20) inset;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.time-info.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.time-info-time {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
+  padding-right: 12px;
+  border-right: 1px solid rgba(216, 227, 90, 0.18);
+  flex-shrink: 0;
+}
+
+.time-info-grid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.ti-cell {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ti-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ti-dot-happy   { background: var(--mood-happy);   box-shadow: 0 0 6px rgba(232, 154, 60, 0.5); }
+.ti-dot-excited { background: var(--mood-excited); box-shadow: 0 0 6px rgba(208, 74, 54, 0.5); }
+.ti-dot-anxiety { background: var(--mood-anxiety); box-shadow: 0 0 6px rgba(110, 92, 176, 0.5); }
+.ti-dot-tired   { background: var(--mood-tired);   box-shadow: 0 0 6px rgba(78, 154, 150, 0.5); }
+
+.ti-label {
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: 0.2px;
+}
+
+.ti-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.ti-value-happy   { color: var(--mood-happy); }
+.ti-value-excited { color: var(--mood-excited); }
+.ti-value-anxiety { color: #a092d6; }
+.ti-value-tired   { color: var(--mood-tired); }
+
+/* Em ecrãs muito estreitos, o widget passa para 2 linhas */
+@media (max-width: 380px) {
+  .time-info-grid {
+    gap: 8px;
+  }
+  .ti-cell {
+    font-size: 9.5px;
+  }
+  .ti-value {
+    font-size: 10px;
+  }
+}
+
+.line-chart-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.line-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.axis-line-svg {
+  stroke: rgba(214, 218, 178, 0.22);
+  stroke-width: 1;
+}
+
+.axis-text {
+  fill: var(--text-dim);
+  font-size: 9px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+.axis-unit {
+  fill: var(--text-soft);
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+.line-happy   { stroke: var(--mood-happy); }
+.line-excited { stroke: var(--mood-excited); }
+.line-anxiety { stroke: var(--mood-anxiety); }
+.line-tired   { stroke: var(--mood-tired); }
+
+.dots circle {
+  stroke: var(--bg-card);
+  stroke-width: 1.5;
+  transition: opacity 0.25s ease, r 0.2s ease;
+}
+
+.dots-happy   circle { fill: var(--mood-happy); }
+.dots-excited circle { fill: var(--mood-excited); }
+.dots-anxiety circle { fill: var(--mood-anxiety); }
+.dots-tired   circle { fill: var(--mood-tired); }
+
+/* Esmaecido quando outro humor está em foco */
+.line.is-dimmed,
+.dots.is-dimmed {
+  opacity: 0.18;
+}
+
+/* Linha em foco fica mais grossa */
+.line.is-focused {
+  stroke-width: 2.6;
+}
+
+/* ---------- Pill de humor em foco (segunda página) ---------- */
+.mood-pill.is-focused {
+  font-weight: 700;
+  transform: scale(1.04);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mood-pill.mood-happy.is-focused   { background: rgba(232, 154, 60, 0.18); }
+.mood-pill.mood-excited.is-focused { background: rgba(208, 74, 54, 0.18); }
+.mood-pill.mood-anxiety.is-focused { background: rgba(110, 92, 176, 0.22); }
+.mood-pill.mood-tired.is-focused   { background: rgba(78, 154, 150, 0.18); }
+
+/* ---------- Labels de percentagem + delta no humor focado ---------- */
+.mood-label-text {
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+}
+
+.mood-label-text.mood-happy-text   { fill: var(--mood-happy); }
+.mood-label-text.mood-excited-text { fill: var(--mood-excited); }
+.mood-label-text.mood-anxiety-text { fill: #a092d6; }
+.mood-label-text.mood-tired-text   { fill: var(--mood-tired); }
+
+.mood-delta-text {
+  font-size: 8px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  fill: var(--text-dim);
+}
+
+/* ---------- Time-detail (linha vertical + tooltip ao clicar na hora) ---------- */
+.time-line {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+}
+
+/* Anel em redor de cada ponto no instante selecionado */
+.time-ring {
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0.5;
+}
+.time-ring.time-ring-happy   { stroke: var(--mood-happy); }
+.time-ring.time-ring-excited { stroke: var(--mood-excited); }
+.time-ring.time-ring-anxiety { stroke: var(--mood-anxiety); }
+.time-ring.time-ring-tired   { stroke: var(--mood-tired); }
+
+/* Tooltip card */
+.time-tooltip-bg {
+  fill: rgba(28, 31, 18, 0.96);
+  stroke: rgba(216, 227, 90, 0.30);
+  stroke-width: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.tt-dot.tt-dot-happy   { fill: var(--mood-happy); }
+.tt-dot.tt-dot-excited { fill: var(--mood-excited); }
+.tt-dot.tt-dot-anxiety { fill: var(--mood-anxiety); }
+.tt-dot.tt-dot-tired   { fill: var(--mood-tired); }
+
+.tt-name {
+  font-size: 7.5px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  fill: var(--text-soft);
+  letter-spacing: 0.2px;
+}
+
+.tt-value {
+  font-size: 8px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-value.tt-value-happy   { fill: var(--mood-happy); }
+.tt-value.tt-value-excited { fill: var(--mood-excited); }
+.tt-value.tt-value-anxiety { fill: #a092d6; }
+.tt-value.tt-value-tired   { fill: var(--mood-tired); }
+
+/* X-axis label ativo (hora clicada) */
+.x-axis-label {
+  cursor: pointer;
+  transition: fill 0.2s ease, font-weight 0.2s ease, font-size 0.2s ease;
+}
+
+.x-axis-label:hover {
+  fill: var(--text-soft);
+}
+
+.x-axis-label.is-active {
+  fill: var(--accent);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+/* ============================================
+   ACTIVITY LIST (segunda página)
+   ============================================ */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Padding extra para evitar que o scale (hover/current) corte os bordos */
+  padding: 10px 4px 12px 4px;
+
+  /* Scrollbar customizada (Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+/* ============================================
+   ACTIVITY GROUP (TODAY / YESTERDAY / ...)
+   Cada grupo: atividades à esquerda, bloco de período
+   à direita (com altura adaptada ao tamanho do grupo).
+   Grupos maiores → blocos maiores → design premium.
+   ============================================ */
+.activity-group {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  align-items: stretch;
+  gap: 12px;
+  position: relative;
+}
+
+.activity-group-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.activity-group-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  position: relative;
+
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(216, 227, 90, 0.10) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(216, 227, 90, 0.05) 0%, rgba(216, 227, 90, 0.015) 100%);
+  border: 1px solid rgba(216, 227, 90, 0.22);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(216, 227, 90, 0.10);
+  overflow: hidden;
+}
+
+/* Pequena bolinha decorativa no canto superior, premium look */
+.activity-group-label::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(216, 227, 90, 0.65);
+}
+
+.group-period {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.group-divider {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: rgba(216, 227, 90, 0.30);
+}
+
+.group-count {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--text-soft);
+  opacity: 0.75;
+  text-transform: lowercase;
+}
+
+/* Em ecrãs estreitos, o bloco do período fica mais compacto */
+@media (max-width: 380px) {
+  .activity-group {
+    grid-template-columns: 1fr 92px;
+    gap: 10px;
+  }
+  .activity-group-label {
+    padding: 12px 8px;
+  }
+  .group-period {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+}
+
+/* Scrollbar customizada (WebKit / Chromium / Safari) */
+.activity-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.activity-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.activity-list::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding-right: 6px;
+}
+
+.tag-lg {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 22px;
+  letter-spacing: -0.2px;
+}
+
+/* Tags grandes têm hover mais suave para não cortarem na lista */
+.tag-lg:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 14px rgba(216, 227, 90, 0.20);
+}
+
+.tag-lg.is-current {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.tag-lg.is-current:hover {
+  transform: scale(1.04);
+}
+
+.time-ago {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+.time-ago-happy {
+  background: rgba(232, 154, 60, 0.18);
+  color: var(--mood-happy);
+}
+
+.time-ago-excited {
+  background: rgba(208, 74, 54, 0.20);
+  color: var(--mood-excited);
+}
+
+.time-ago-anxiety {
+  background: rgba(110, 92, 176, 0.24);
+  color: #a092d6;
+}
+
+.time-ago-tired {
+  background: rgba(78, 154, 150, 0.20);
+  color: var(--mood-tired);
+}
+
+.time-ago-neutral {
+  background: var(--bg-pill);
+  color: var(--text-soft);
+}
+
+/* ============================================
+   RESPONSIVE — telas pequenas
+   ============================================ */
+@media (max-width: 360px) {
+  .device { padding: 16px 16px 24px; }
+  .greeting-name { font-size: 28px; }
+  .mood-value { font-size: 30px; }
+  .flip { width: 32px; height: 42px; font-size: 26px; }
+  .total-flip .flip { width: 34px; height: 44px; font-size: 24px; }
+}

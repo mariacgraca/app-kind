@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1f12" />
+  <title>KIND — Mood Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="device" role="main" aria-label="Aplicação KIND">
+
+   <!-- ============================================
+        SCREEN: HOME
+        ============================================ -->
+   <section class="screen screen-home" id="screenHome">
+
+    <!-- Status bar -->
+    <header class="status-bar" aria-label="Barra de estado">
+      <span class="status-time" id="statusTime">11:57</span>
+      <button class="status-menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- Greeting -->
+    <section class="greeting">
+      <p class="greeting-label">GOOD MORNING</p>
+      <h1 class="greeting-name">Patricia</h1>
+    </section>
+
+    <!-- Current mood card -->
+    <section class="card mood-card" aria-label="Humor atual">
+      <p class="mood-label">CURRENT MOOD</p>
+      <h2 class="mood-value">happy_KIND</h2>
+      <p class="mood-since">since 08:13 <span class="mood-dot">·</span> 3h 44 min</p>
+    </section>
+
+    <!-- Activity tags -->
+    <section class="tag-row" aria-label="Atividades">
+      <div class="tag-scroll" id="activityScroll">
+        <button class="tag">running_KIND</button>
+        <button class="tag">driving_KIND</button>
+        <button class="tag">cooking_KIND</button>
+        <button class="tag">walking_KIND</button>
+        <button class="tag">reading_KIND</button>
+        <button class="tag">working_KIND</button>
+        <button class="tag">studying_KIND</button>
+        <button class="tag">gaming_KIND</button>
+        <button class="tag">sleeping_KIND</button>
+      </div>
+      <button class="tag-arrow scroll-arrow" data-scroll-target="activityScroll" aria-label="Mais atividades">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Live timer card -->
+    <section class="card timer-card" aria-label="Cronómetro ao vivo">
+      <div class="timer-meta">
+        <span class="tag tag-sm">running_KIND</span>
+        <span class="live-badge" aria-label="Em direto">
+          <span class="live-dot"></span> LIVE
+        </span>
+      </div>
+      <div class="flip-row timer-flip" aria-live="polite">
+        <span class="flip">0</span>
+        <span class="flip">2</span>
+        <span class="flip-colon">:</span>
+        <span class="flip">5</span>
+        <span class="flip">7</span>
+      </div>
+    </section>
+
+    <!-- Period selector + total time -->
+    <section class="card period-card" aria-label="Tempo por período">
+      <div class="period-tabs" role="tablist">
+        <button class="period-tab is-active" role="tab" aria-selected="true">TODAY</button>
+        <button class="period-tab" role="tab" aria-selected="false">WEEK</button>
+        <button class="period-tab" role="tab" aria-selected="false">MONTH</button>
+        <button class="period-tab" role="tab" aria-selected="false">YEAR</button>
+      </div>
+      <div class="flip-row total-flip">
+        <span class="flip">0</span>
+        <span class="flip">9</span>
+        <span class="unit">h</span>
+        <span class="flip">3</span>
+        <span class="flip">4</span>
+        <span class="unit">m</span>
+        <span class="flip">1</span>
+        <span class="flip">2</span>
+      </div>
+    </section>
+
+    <!-- Mood chart card -->
+    <section class="card chart-card" aria-label="Gráfico de humor semanal">
+      <div class="mood-tags">
+        <button class="mood-pill mood-happy is-active">happy</button>
+        <button class="mood-pill mood-excited">excited</button>
+        <button class="mood-pill mood-anxiety">anxiety</button>
+        <button class="mood-pill mood-tired">tired</button>
+      </div>
+
+      <div class="chart">
+        <div class="chart-axis">
+          <span class="axis-label">100%</span>
+          <span class="axis-line"></span>
+        </div>
+        <div class="chart-bars">
+          <div class="bar-group">
+            <span class="bar-value">80%</span>
+            <div class="bar bar-happy" style="--h: 80%"></div>
+          </div>
+          <div class="bar-group">
+            <span class="bar-value">19%</span>
+            <div class="bar bar-excited" style="--h: 19%"></div>
+          </div>
+          <div class="bar-group">
+            <span class="bar-value">2%</span>
+            <div class="bar bar-anxiety" style="--h: 2%"></div>
+          </div>
+          <div class="bar-group">
+            <span class="bar-value">14%</span>
+            <div class="bar bar-tired" style="--h: 14%"></div>
+          </div>
+        </div>
+        <div class="chart-baseline"></div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-scroll" id="dayScroll">
+          <button class="day is-active">MON</button>
+          <button class="day">TUE</button>
+          <button class="day">WED</button>
+          <button class="day">THU</button>
+          <button class="day">FRI</button>
+          <button class="day">SAT</button>
+          <button class="day">SUN</button>
+        </div>
+        <button class="tag-arrow scroll-arrow" data-scroll-target="dayScroll" aria-label="Mais dias">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+   </section>
+   <!-- /SCREEN: HOME -->
+
+   <!-- ============================================
+        SCREEN: ACTIVITY DETAIL
+        ============================================ -->
+   <section class="screen screen-activity" id="screenActivity" hidden>
+
+    <!-- Status bar -->
+    <header class="status-bar" aria-label="Barra de estado">
+      <span class="status-time" id="statusTimeActivity">11:57</span>
+      <button class="status-menu" id="backToHome" aria-label="Voltar">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- Greeting + Back button -->
+    <section class="greeting">
+      <p class="greeting-label">GOOD MORNING</p>
+      <div class="greeting-row">
+        <h1 class="greeting-name">Patricia</h1>
+        <button class="back-home-btn" data-action="back" aria-label="Voltar à página inicial">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>back home</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Current mood card (igual à página inicial) -->
+    <section class="card mood-card" aria-label="Humor atual">
+      <p class="mood-label">CURRENT MOOD</p>
+      <h2 class="mood-value">happy_KIND</h2>
+      <p class="mood-since">since 08:13 <span class="mood-dot">·</span> 3h 44 min</p>
+    </section>
+
+    <!-- Chart card with line chart -->
+    <section class="card chart-card chart-card-detail" aria-label="Evolução de humor">
+      <div class="mood-tags">
+        <button class="mood-pill mood-happy is-active" data-mood="happy">happy</button>
+        <button class="mood-pill mood-excited is-active" data-mood="excited">excited</button>
+        <button class="mood-pill mood-anxiety is-active" data-mood="anxiety">anxiety</button>
+        <button class="mood-pill mood-tired is-active" data-mood="tired">tired</button>
+      </div>
+
+      <!-- Área do gráfico (widget em primeiro plano sobre o SVG) -->
+      <div class="chart-area">
+
+        <!-- Widget de valores por hora — flutua em primeiro plano sobre o gráfico -->
+        <div class="time-info" id="timeInfo">
+          <span class="time-info-time" id="timeInfoTime">13:00</span>
+          <div class="time-info-grid">
+            <div class="ti-cell">
+              <span class="ti-dot ti-dot-happy"></span>
+              <span class="ti-label">happy</span>
+              <span class="ti-value ti-value-happy" data-mood="happy">--</span>
+            </div>
+            <div class="ti-cell">
+              <span class="ti-dot ti-dot-excited"></span>
+              <span class="ti-label">excited</span>
+              <span class="ti-value ti-value-excited" data-mood="excited">--</span>
+            </div>
+            <div class="ti-cell">
+              <span class="ti-dot ti-dot-anxiety"></span>
+              <span class="ti-label">anxiety</span>
+              <span class="ti-value ti-value-anxiety" data-mood="anxiety">--</span>
+            </div>
+            <div class="ti-cell">
+              <span class="ti-dot ti-dot-tired"></span>
+              <span class="ti-label">tired</span>
+              <span class="ti-value ti-value-tired" data-mood="tired">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-chart-wrapper">
+        <svg class="line-chart" viewBox="0 0 340 175" preserveAspectRatio="none" aria-hidden="false">
+          <!-- Y axis label -->
+          <text x="6" y="16" class="axis-text">100%</text>
+
+          <!-- Axes -->
+          <line x1="28" y1="12" x2="28" y2="140" class="axis-line-svg" />
+          <line x1="28" y1="140" x2="332" y2="140" class="axis-line-svg" />
+
+          <!-- Time-detail (linha vertical tracejada + valores) -->
+          <g class="time-detail"></g>
+
+          <!-- HAPPY (orange) -->
+          <path class="line line-happy" d="" data-mood="happy" />
+          <g class="dots dots-happy" data-mood="happy"></g>
+
+          <!-- EXCITED (red) -->
+          <path class="line line-excited" d="" data-mood="excited" />
+          <g class="dots dots-excited" data-mood="excited"></g>
+
+          <!-- ANXIETY (purple) -->
+          <path class="line line-anxiety" d="" data-mood="anxiety" />
+          <g class="dots dots-anxiety" data-mood="anxiety"></g>
+
+          <!-- TIRED (teal) -->
+          <path class="line line-tired" d="" data-mood="tired" />
+          <g class="dots dots-tired" data-mood="tired"></g>
+
+          <!-- Labels do humor em foco (percentagem por ponto + delta) -->
+          <g class="mood-labels"></g>
+
+          <!-- X-axis labels (clicáveis) -->
+          <text x="49"  y="158" class="axis-text x-axis-label" data-idx="0" text-anchor="middle">13:00</text>
+          <text x="117" y="158" class="axis-text x-axis-label" data-idx="1" text-anchor="middle">13:15</text>
+          <text x="185" y="158" class="axis-text x-axis-label" data-idx="2" text-anchor="middle">13:30</text>
+          <text x="253" y="158" class="axis-text x-axis-label" data-idx="3" text-anchor="middle">13:45</text>
+          <text x="321" y="158" class="axis-text x-axis-label" data-idx="4" text-anchor="middle">14:00</text>
+          <text x="334" y="158" class="axis-text axis-unit">h</text>
+        </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity list (agrupada por período) -->
+    <section class="activity-list" aria-label="Atividades recentes">
+
+      <!-- TODAY (3) -->
+      <div class="activity-group">
+        <div class="activity-group-rows">
+          <div class="activity-row">
+            <button class="tag tag-lg is-current">running_KIND</button>
+            <span class="time-ago time-ago-happy">37 min ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">driving_KIND</button>
+            <span class="time-ago time-ago-anxiety">1h 52 ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">cooking_KIND</button>
+            <span class="time-ago time-ago-happy">3h 06 ago</span>
+          </div>
+        </div>
+        <aside class="activity-group-label">
+          <span class="group-period">TODAY</span>
+          <span class="group-divider"></span>
+          <span class="group-count">3 items</span>
+        </aside>
+      </div>
+
+      <!-- YESTERDAY (5) -->
+      <div class="activity-group">
+        <div class="activity-group-rows">
+          <div class="activity-row">
+            <button class="tag tag-lg">reading_KIND</button>
+            <span class="time-ago time-ago-neutral">23h 44 ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">zumba_KIND</button>
+            <span class="time-ago time-ago-excited">1d 6h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">walking_KIND</button>
+            <span class="time-ago time-ago-happy">1d 9h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">gaming_KIND</button>
+            <span class="time-ago time-ago-excited">1d 11h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">driving_KIND</button>
+            <span class="time-ago time-ago-anxiety">1d 14h ago</span>
+          </div>
+        </div>
+        <aside class="activity-group-label">
+          <span class="group-period">YESTERDAY</span>
+          <span class="group-divider"></span>
+          <span class="group-count">5 items</span>
+        </aside>
+      </div>
+
+      <!-- 2 DAYS AGO (2) -->
+      <div class="activity-group">
+        <div class="activity-group-rows">
+          <div class="activity-row">
+            <button class="tag tag-lg">studying_KIND</button>
+            <span class="time-ago time-ago-anxiety">2d 8h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">sleeping_KIND</button>
+            <span class="time-ago time-ago-tired">2d 16h ago</span>
+          </div>
+        </div>
+        <aside class="activity-group-label">
+          <span class="group-period">2 DAYS AGO</span>
+          <span class="group-divider"></span>
+          <span class="group-count">2 items</span>
+        </aside>
+      </div>
+
+      <!-- 3 DAYS AGO (4) -->
+      <div class="activity-group">
+        <div class="activity-group-rows">
+          <div class="activity-row">
+            <button class="tag tag-lg">working_KIND</button>
+            <span class="time-ago time-ago-neutral">3d 4h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">painting_KIND</button>
+            <span class="time-ago time-ago-happy">3d 9h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">cooking_KIND</button>
+            <span class="time-ago time-ago-happy">3d 18h ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">running_KIND</button>
+            <span class="time-ago time-ago-tired">3d 22h ago</span>
+          </div>
+        </div>
+        <aside class="activity-group-label">
+          <span class="group-period">3 DAYS AGO</span>
+          <span class="group-divider"></span>
+          <span class="group-count">4 items</span>
+        </aside>
+      </div>
+
+      <!-- LAST WEEK (3) -->
+      <div class="activity-group">
+        <div class="activity-group-rows">
+          <div class="activity-row">
+            <button class="tag tag-lg">gaming_KIND</button>
+            <span class="time-ago time-ago-excited">5d ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">reading_KIND</button>
+            <span class="time-ago time-ago-neutral">6d ago</span>
+          </div>
+          <div class="activity-row">
+            <button class="tag tag-lg">walking_KIND</button>
+            <span class="time-ago time-ago-happy">6d 14h ago</span>
+          </div>
+        </div>
+        <aside class="activity-group-label">
+          <span class="group-period">LAST WEEK</span>
+          <span class="group-divider"></span>
+          <span class="group-count">3 items</span>
+        </aside>
+      </div>
+
+    </section>
+
+   </section>
+   <!-- /SCREEN: ACTIVITY DETAIL -->
+
+    <div class="home-indicator" aria-hidden="true"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
